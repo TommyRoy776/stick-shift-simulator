@@ -1,0 +1,29 @@
+{
+  "_readme": "Each action maps to one key code or a list of them. Codes are KeyboardEvent.code values (physical keys): KeyA-KeyZ, Digit0-Digit9, Numpad0-Numpad9, ArrowUp/Down/Left/Right, ShiftLeft, ShiftRight, ControlLeft, AltLeft, Space, Enter, Backspace, Escape, Tab, Comma, Period, Slash, Semicolon... Full list: https://developer.mozilla.org/docs/Web/API/UI_Events/Keyboard_event_code_values. Keys starting with _ are ignored. Save the file and the game reloads. mapAction = treadmill: toggle coach mode, parking lot: next challenge.",
+
+  "gas": ["KeyW", "ArrowUp"],
+  "brake": ["KeyS", "Space"],
+  "steerLeft": ["KeyA", "ArrowLeft"],
+  "steerRight": ["KeyD", "ArrowRight"],
+  "clutch": ["ShiftLeft", "ShiftRight"],
+  "handbrake": ["ArrowDown"],
+
+  "gear1": ["Digit1", "Numpad1"],
+  "gear2": ["Digit2", "Numpad2"],
+  "gear3": ["Digit3", "Numpad3"],
+  "gear4": ["Digit4", "Numpad4"],
+  "gear5": ["Digit5", "Numpad5"],
+  "gearR": ["KeyR"],
+  "gearN": ["KeyN", "Digit0", "Numpad0"],
+  "shiftUp": ["KeyE"],
+  "shiftDown": ["KeyQ"],
+
+  "ignition": ["KeyI"],
+  "camera": ["KeyC"],
+  "reset": ["Backspace"],
+  "repair": ["Enter"],
+  "mapAction": ["KeyT"],
+  "help": ["KeyH"],
+  "mute": ["KeyM"],
+  "pause": ["Escape", "KeyP"]
+}
