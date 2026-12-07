@@ -15,6 +15,7 @@ import { MAPS, mapInfo, type GameMap, type MapContext, type MapId, type Pose } f
 import { CircuitMap } from './maps/CircuitMap.ts';
 import { TreadmillMap } from './maps/TreadmillMap.ts';
 import { ParkingMap } from './maps/ParkingMap.ts';
+import { requireDisclaimer, disclaimerOpen } from './Disclaimer.ts';
 
 const PHYSICS_DT = 1 / 60;
 type CameraMode = 'chase' | 'cockpit' | 'top';
@@ -597,6 +598,7 @@ function showHome() {
   ).join('');
   // number keys pick a map too
   window.addEventListener('keydown', (e) => {
+    if (disclaimerOpen()) return;
     const i = Number(e.key) - 1;
     if (i >= 0 && i < MAPS.length) location.search = `?map=${MAPS[i].id}`;
   });
@@ -612,11 +614,15 @@ async function boot() {
   const id = selectedMap();
   if (!id) {
     showHome();
+    await requireDisclaimer();
     return;
   }
   $('home').classList.add('hidden');
   showMapIntro(id);
-  await RAPIER.init();
+  // load physics while the player reads, but don't build the game until they agree
+  const physics = RAPIER.init();
+  await requireDisclaimer();
+  await physics;
   const game = new Game(id);
   (window as unknown as { game: Game }).game = game; // handy for debugging in the console
   $('loading').classList.add('hidden');

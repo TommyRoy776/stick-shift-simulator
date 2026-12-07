@@ -336,3 +336,66 @@ body.home-mode #hud, body.home-mode #scene { display: none; }
 .map-body .go { align-self: flex-start; background: var(--accent); color: #fff; font-weight: 800; letter-spacing: 0.08em; padding: 8px 16px; border-radius: 8px; font-size: 13px; }
 #home footer { margin-top: 30px; color: var(--muted); font-size: 13px; text-align: center; }
 #home footer code { color: #c8ccd4; }
+
+/* ---------- disclaimer ---------- */
+#disclaimer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(5, 6, 8, 0.88);
+  backdrop-filter: blur(4px);
+  touch-action: auto;
+}
+#disclaimer.hidden { display: none; }
+.disclaimer-card {
+  width: min(620px, 100%);
+  padding: 26px 30px 24px;
+  background: #16181d;
+  border: 1px solid var(--line);
+  border-top: 4px solid #e0a020;
+  border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
+  user-select: text;
+  -webkit-user-select: text;
+}
+.disclaimer-icon { font-size: 28px; color: #e0a020; line-height: 1; }
+.disclaimer-card h2 { margin: 6px 0 2px; font-size: 26px; letter-spacing: 0.02em; }
+.disclaimer-card .lead { margin: 0 0 14px; color: var(--muted); }
+.disclaimer-card ol { margin: 0 0 18px; padding-left: 20px; color: #c8ccd4; font-size: 14px; line-height: 1.55; }
+.disclaimer-card li + li { margin-top: 8px; }
+.disclaimer-card li b { color: #fff; }
+.disclaimer-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(224, 160, 32, 0.08);
+  border: 1px solid rgba(224, 160, 32, 0.35);
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.disclaimer-check input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--accent); flex: none; cursor: pointer; }
+.disclaimer-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.disclaimer-actions button {
+  padding: 11px 22px;
+  border-radius: 10px;
+  border: 0;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+}
+.disclaimer-actions button.secondary { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+.disclaimer-actions button:disabled { opacity: 0.35; cursor: not-allowed; }
+.disclaimer-actions button:not(:disabled):hover { filter: brightness(1.15); }
+.legal { margin-top: 10px; font-size: 12px; color: var(--muted); text-align: center; }
+.legal a { color: #c8ccd4; }

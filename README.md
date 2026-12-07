@@ -52,3 +52,6 @@ The H-pattern shifter (lower right) can be dragged with the mouse, and the pedal
 - `src/maps/`: the three maps (`CircuitMap`, `TreadmillMap`, `ParkingMap`) behind a shared `GameMap` interface
 - `src/ui/`: gauge, pedals, shifter
 - `src/main.ts`: game loop, camera, HUD
+
+## Disclaimer
+Manual Shift is a game for entertainment. It is not a driving class and does not reflect real driving. Players must tick the box and click **I agree** on the disclaimer before the map select or any map loads. Their agreement is remembered in that browser. To ask everyone again after changing the wording, bump `VERSION` in `src/Disclaimer.ts`. The disclaimer can be read again from the link on the homepage and the start card.

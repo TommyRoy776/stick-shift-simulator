@@ -19,6 +19,7 @@
         <div id="map-list"></div>
         <footer>
           Press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> to choose · keys can be changed in <code>keybindings.json</code>
+          <div class="legal">For entertainment only, not a driving class. <a href="#" class="show-disclaimer">Read the disclaimer</a></div>
         </footer>
       </div>
     </div>
@@ -42,6 +43,42 @@
       </div>
     </div>
 
+    <!-- ===================== disclaimer (must be accepted first) ===================== -->
+    <div id="disclaimer" class="hidden" role="dialog" aria-modal="true" aria-labelledby="disclaimer-title">
+      <div class="disclaimer-card">
+        <div class="disclaimer-icon">⚠</div>
+        <h2 id="disclaimer-title">Disclaimer</h2>
+        <p class="lead">Please read this before you drive.</p>
+        <ol>
+          <li>
+            <b>This is a game, not a driving class.</b> Manual Shift is made for entertainment. It is not a driving
+            course or lesson, and it does not replace instruction from a licensed driving instructor. Playing it does not
+            qualify you to drive or prepare you for a driving test.
+          </li>
+          <li>
+            <b>It does not reflect real life.</b> The engine, clutch, gearbox, physics, damage and parking dimensions
+            are simplified and partly made up. Real vehicles, roads and conditions behave differently. Do not rely on the
+            shift points, techniques or numbers in this game when you operate a real vehicle.
+          </li>
+          <li>
+            <b>Use at your own risk.</b> The creator of this game is not responsible for any damage to your vehicle or
+            anyone else's, damage to property, or injury that results from using, or trying to copy, anything you
+            practised or learned in this simulator.
+          </li>
+          <li>Always follow your local traffic laws, and learn to drive with a qualified instructor.</li>
+        </ol>
+        <label class="disclaimer-check">
+          <input type="checkbox" id="disclaimer-check" />
+          <span>I have read and understand this disclaimer. I accept that this game is not a driving class, does not
+            reflect real driving, and that the creator is not responsible for any damage to my vehicle or anything else.</span>
+        </label>
+        <div class="disclaimer-actions">
+          <button id="disclaimer-leave" class="secondary">Leave</button>
+          <button id="disclaimer-agree" disabled>I agree</button>
+        </div>
+      </div>
+    </div>
+
     <!-- ===================== start / pause card ===================== -->
     <div id="overlay">
       <div class="card">
@@ -59,6 +96,7 @@
         <ul id="map-tips" class="map-tips"></ul>
         <div id="loading">Loading physics…</div>
         <button id="start-btn" disabled>Start driving</button>
+        <div class="legal">For entertainment only, not a driving class. <a href="#" class="show-disclaimer">Disclaimer</a></div>
       </div>
     </div>
     <script type="module" src="/src/main.ts"></script>
